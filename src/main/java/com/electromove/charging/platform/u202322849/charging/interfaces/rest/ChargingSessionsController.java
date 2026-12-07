@@ -8,6 +8,9 @@ import com.electromove.charging.platform.u202322849.charging.interfaces.rest.tra
 import com.electromove.charging.platform.u202322849.shared.application.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import com.electromove.charging.platform.u202322849.charging.interfaces.rest.errors.ApiError;
 import jakarta.validation.Valid;
 import java.util.NoSuchElementException;
 import lombok.RequiredArgsConstructor;
@@ -21,10 +24,14 @@ public class ChargingSessionsController {
 
     @Operation(summary = "Register a pending charging session and reserve station energy", responses = {
             @ApiResponse(responseCode = "201", description = "Session created"),
-            @ApiResponse(responseCode = "400", description = "Invalid session data"),
-            @ApiResponse(responseCode = "404", description = "Station not found"),
-            @ApiResponse(responseCode = "409", description = "Station unavailable or concurrent reservation"),
-            @ApiResponse(responseCode = "422", description = "Energy unit mismatch or insufficient energy")
+            @ApiResponse(responseCode = "400", description = "Invalid session data",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "404", description = "Station not found",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "409", description = "Station unavailable or concurrent reservation",
+                    content = @Content(schema = @Schema(implementation = ApiError.class))),
+            @ApiResponse(responseCode = "422", description = "Energy unit mismatch or insufficient energy",
+                    content = @Content(schema = @Schema(implementation = ApiError.class)))
     })
     @PostMapping(value = "/api/v1/charging-sessions", consumes = "application/json", produces = "application/json")
     public ResponseEntity<ChargingSessionResource> create(@Valid @RequestBody CreateChargingSessionResource request) {
